@@ -1,329 +1,327 @@
-# 🚀 Plantilla React + Vite + TypeScript
+# 🌱 Plant Template - React + Vite + TypeScript + Tailwind
 
-Una plantilla completa y moderna para proyectos web con React, configurada con las mejores tecnologías y prácticas del mercado.
+Una plantilla moderna, minimalista y lista para producción para construir aplicaciones web con React, TypeScript, Vite y Tailwind CSS.
 
-## 📋 Características
+## ✨ Características
 
-- ⚡ **Vite** - Build tool ultra rápido
-- ⚛️ **React 18** - Última versión de React
+- ⚡ **Vite** - Build tool ultrarrápido
+- ⚛️ **React 18** - La última versión de React
 - 🔷 **TypeScript** - Tipado estático para mayor seguridad
 - 🎨 **Tailwind CSS** - Framework CSS utility-first
-- 🧩 **shadcn/ui** - Componentes UI modernos y accesibles
-- 🌐 **React Router** - Navegación y rutas
-- 🔮 **React Query** - Manejo de estado servidor con caché inteligente
-- 📦 **Zustand** - Gestión de estado global (opcional)
-- 🔌 **Axios** - Cliente HTTP con interceptores configurados
-- 🔍 **SearchParams** - Estado de filtros y búsquedas en URL
-- 🔐 **Autenticación completa** - Login, registro y recuperación de contraseña
-- 🛡️ **Rutas protegidas** - Sistema de protección de rutas implementado
-- 📱 **Diseño responsivo** - Adaptado a todos los dispositivos
-- 🎯 **BackOffice** - Dashboard administrativo funcional con CRUD
+- 🎭 **Framer Motion** - Animaciones fluidas y profesionales
+- 🔄 **React Query** - Gestión de estado del servidor
+- 🐻 **Zustand** - Estado global simple y eficiente
+- 🧭 **React Router** - Navegación declarativa
+- 📦 **Axios** - Cliente HTTP configurado
+- 🎯 **ESLint** - Linter para calidad de código
+- 🔐 **Autenticación** - Sistema completo de auth implementado
+- ✨ **shadcn/ui** - Componentes UI con Radix UI y accesibilidad
 
-## 🏗️ Estructura del Proyecto
+## 📁 Estructura del Proyecto
 
 ```
-├── public/                 # Archivos estáticos
+plant-template/
 ├── src/
-│   ├── components/        # Componentes reutilizables
-│   │   ├── auth/         # Componentes de autenticación
-│   │   ├── layouts/      # Layouts de la aplicación
-│   │   └── ui/           # Componentes de shadcn/ui
-│   ├── hooks/            # Custom hooks globales
-│   ├── lib/              # Utilidades y configuraciones
-│   ├── pages/            # Módulos de la aplicación
-│   │   ├── auth/         # Páginas de autenticación
-│   │   ├── dashboard/    # Dashboard principal
-│   │   └── [modulo]/     # Estructura modular
-│   │       ├── components/  # Componentes del módulo
-│   │       ├── hooks/       # Hooks del módulo
-│   │       ├── views/       # Vistas del módulo
-│   │       └── services/    # Servicios del módulo
-│   ├── services/         # Servicios de API globales
-│   ├── stores/           # Stores de Zustand
-│   ├── types/            # Tipos de TypeScript
-│   ├── App.tsx           # Componente principal
-│   ├── main.tsx          # Punto de entrada
-│   └── index.css         # Estilos globales
-├── .env.example          # Variables de entorno de ejemplo
-├── index.html            # HTML principal
-├── package.json          # Dependencias y scripts
-├── tailwind.config.js    # Configuración de Tailwind
-├── tsconfig.json         # Configuración de TypeScript
-└── vite.config.ts        # Configuración de Vite
+│   ├── assets/                 # Recursos estáticos
+│   ├── components/             # Componentes reutilizables
+│   │   └── ui/                 # Componentes UI base
+│   ├── core/                   # Núcleo de la aplicación
+│   │   ├── api/                # Configuración de API
+│   │   ├── routes/             # Configuración de rutas
+│   │   ├── store/              # Estados globales (Zustand)
+│   │   └── types/              # Tipos globales
+│   ├── modules/                # Módulos de la aplicación
+│   │   ├── auth/               # Módulo de autenticación
+│   │   ├── landing/            # Landing page
+│   │   └── dashboard/          # Dashboard y módulos
+│   └── shared/                 # Recursos compartidos
+│       ├── components/         # Componentes compartidos
+│       ├── hooks/              # Hooks personalizados
+│       ├── layout/             # Layouts de la aplicación
+│       └── utils/              # Utilidades y constantes
+├── public/                     # Archivos públicos
+├── index.html                  # HTML principal
+├── package.json                # Dependencias
+├── vite.config.ts             # Configuración de Vite
+├── tailwind.config.js         # Configuración de Tailwind
+└── tsconfig.json              # Configuración de TypeScript
 ```
 
-> 📖 **Nota:** El proyecto usa una arquitectura modular. Ver [ESTRUCTURA_MODULAR.md](./ESTRUCTURA_MODULAR.md) para más detalles.
-
-## 🚀 Instalación
+## 🚀 Inicio Rápido
 
 ### Prerrequisitos
 
-- Node.js >= 16.0.0
-- npm o yarn o pnpm
+- Node.js 18+ 
+- Yarn (recomendado) o npm
 
-### Paso 1: Instalar dependencias
+### Instalación
+
+1. **Clonar o descargar el proyecto:**
 
 ```bash
-npm install
-# o
+git clone <tu-repositorio>
+cd plant-template
+```
+
+2. **Instalar dependencias:**
+
+```bash
 yarn install
 # o
-pnpm install
+npm install
 ```
 
-### Paso 2: Configurar variables de entorno
-
-Copia el archivo `.env.example` y renómbralo a `.env`:
+3. **Iniciar el servidor de desarrollo:**
 
 ```bash
-cp .env.example .env
-```
-
-Edita el archivo `.env` con tus configuraciones:
-
-```env
-VITE_API_URL=http://localhost:3000/api
-VITE_APP_NAME=MyApp
-```
-
-### Paso 3: Iniciar el servidor de desarrollo
-
-```bash
-npm run dev
-# o
 yarn dev
 # o
-pnpm dev
+npm run dev
 ```
 
 La aplicación estará disponible en `http://localhost:5173`
 
-## 📦 Scripts Disponibles
+### 🎭 Modo Demo (Sin Backend)
 
-- `npm run dev` - Inicia el servidor de desarrollo
-- `npm run build` - Genera la build de producción
-- `npm run preview` - Previsualiza la build de producción
-- `npm run lint` - Ejecuta el linter
+La plantilla incluye **datos mockeados** para probar sin backend:
+
+```bash
+# Login con cualquier credencial
+Email: admin@demo.com
+Password: cualquier_cosa
+
+# Funcionalidades disponibles:
+✅ Login/Registro
+✅ Dashboard
+✅ Módulo de Usuarios (CRUD completo)
+```
+
+📖 Ver [MOCK_GUIDE.md](MOCK_GUIDE.md) para más información
+
+### 🌐 Conectar a Backend Real
+
+1. Desactiva mocks en los servicios (`USE_MOCK = false`)
+2. Configura `.env`:
+
+```env
+VITE_API_URL=https://tu-backend.com/api
+```
+
+### Scripts Disponibles
+
+```bash
+# Desarrollo
+yarn dev              # Inicia servidor de desarrollo
+
+# Producción
+yarn build            # Construye para producción
+yarn preview          # Preview del build de producción
+
+# Calidad de código
+yarn lint             # Ejecuta ESLint
+```
+
+## 🏗️ Arquitectura
+
+### Módulos
+
+La aplicación está organizada en módulos independientes dentro de `src/modules/`. Cada módulo sigue esta estructura:
+
+```
+modules/[nombre-modulo]/
+├── components/       # Componentes específicos
+├── hooks/           # Hooks con lógica del módulo
+├── pages/           # Vistas/páginas
+├── services/        # Servicios de API
+└── types/           # Tipos del módulo
+```
+
+### Estado Global (Zustand)
+
+El estado global se gestiona con Zustand en `src/core/store/`:
+
+```typescript
+import { useAuthStore } from '@/core/store/authStore';
+
+// En tu componente
+const { user, isAuthenticated } = useAuthStore();
+```
+
+### Rutas
+
+Las rutas se configuran en `src/core/routes/AppRoutes.tsx`. Las rutas protegidas utilizan el componente `ProtectedRoute`.
+
+### API Client
+
+La configuración de Axios está en `src/core/api/useConfigApi.ts`. Incluye:
+- Interceptores para tokens de autenticación
+- Manejo automático de errores 401
+- Headers configurados
+
+## 🎨 Componentes UI con shadcn/ui
+
+La plantilla incluye componentes de **shadcn/ui** basados en Radix UI en `src/components/ui/`:
+
+### Componentes Disponibles
+
+- **Button** - Botón con 6 variantes (default, destructive, outline, secondary, ghost, link)
+- **Input** - Input con label y validación de errores
+- **Card** - Tarjeta modular con header, title, description, content y footer
+- **Dialog** - Modal accesible con overlay
+- **Dropdown Menu** - Menú desplegable con submenús
+- **Select** - Select personalizable
+- **Label** - Etiqueta accesible para formularios
+- **Separator** - Separador horizontal/vertical
+- **Spinner** - Indicador de carga
+
+### Ejemplo de uso:
+
+```tsx
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardHeader, CardContent, CardTitle } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+
+function MiComponente() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Título</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <Input label="Email" type="email" />
+        
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button>Abrir Modal</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Confirmar acción</DialogTitle>
+            </DialogHeader>
+            <p>¿Estás seguro de continuar?</p>
+          </DialogContent>
+        </Dialog>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+📖 **Para más información:** Ver [SHADCN_GUIDE.md](SHADCN_GUIDE.md)
 
 ## 🔐 Autenticación
 
-La plantilla incluye un sistema completo de autenticación:
+El sistema de autenticación está implementado con:
 
-### Login
+- **Login/Registro** - Páginas completas con formularios
+- **Estado persistente** - Usa localStorage
+- **Rutas protegidas** - Middleware de protección
+- **Interceptores** - Manejo automático de tokens
 
-- Ruta: `/login`
-- Credenciales demo: Cualquier email y contraseña (modo demo)
-
-### Registro
-
-- Ruta: `/register`
-- Validaciones incluidas
-
-### Recuperación de contraseña
-
-- Ruta: `/forgot-password`
-- Flujo completo implementado
-
-### Implementación en producción
-
-Para conectar con tu API real, actualiza los servicios en `src/services/authService.ts`:
+### Flujo de autenticación:
 
 ```typescript
-// Descomenta y usa las llamadas reales a la API
-const response = await authService.login(formData)
-```
+import { useAuthStore } from '@/core/store/authStore';
 
-## 🛡️ Rutas Protegidas
-
-Las rutas del dashboard están protegidas y solo son accesibles para usuarios autenticados:
-
-```typescript
-<Route
-  path="/dashboard"
-  element={
-    <ProtectedRoute>
-      <DashboardLayout />
-    </ProtectedRoute>
-  }
->
-  {/* Rutas anidadas protegidas */}
-</Route>
-```
-
-## 🌐 Configuración de API
-
-La configuración de Axios está en `src/lib/axios.ts` e incluye:
-
-- Base URL configurable
-- Interceptores de request para agregar tokens
-- Interceptores de response para manejo de errores
-- Timeout configurado
-- Manejo automático de errores 401, 403, 404, 500
-
-### Ejemplo de uso:
-
-```typescript
-import api from '@/lib/axios'
-
-// GET request
-const users = await api.get('/users')
-
-// POST request
-const newUser = await api.post('/users', { name: 'John', email: 'john@example.com' })
-
-// PUT request
-const updatedUser = await api.put(`/users/${id}`, { name: 'Jane' })
-
-// DELETE request
-await api.delete(`/users/${id}`)
-```
-
-## 📊 Gestión de Estado
-
-Utiliza Zustand para la gestión de estado global. Stores incluidos:
-
-### Auth Store
-
-```typescript
-import { useAuthStore } from '@/stores/authStore'
-
-const { user, isAuthenticated, login, logout } = useAuthStore()
-```
-
-### Users Store
-
-```typescript
-import { useUsersStore } from '@/stores/usersStore'
-
-const { users, setUsers, addUser, updateUser, deleteUser } = useUsersStore()
-```
-
-## 🎨 Componentes UI
-
-La plantilla usa **shadcn/ui**, una colección de componentes accesibles y personalizables:
-
-- Button
-- Input
-- Card
-- Label
-- Toast
-- Dropdown Menu
-- Avatar
-- Y más...
-
-### Ejemplo de uso:
-
-```typescript
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-
-<Button variant="default">Click me</Button>
-<Input type="email" placeholder="Email" />
-```
-
-## 🔧 Personalización
-
-### Colores y tema
-
-Edita `src/index.css` para cambiar el esquema de colores:
-
-```css
-:root {
-  --primary: 221.2 83.2% 53.3%;
-  --secondary: 210 40% 96.1%;
-  /* ... más variables */
+function Login() {
+  const setAuth = useAuthStore((state) => state.setAuth);
+  
+  const handleLogin = async (credentials) => {
+    const { user, token } = await authServices.login(credentials);
+    setAuth(user, token);
+  };
 }
 ```
 
-### Componentes
+## 🎭 Animaciones con Framer Motion
 
-Los componentes de shadcn/ui son totalmente personalizables. Edita los archivos en `src/components/ui/` según tus necesidades.
+La landing page incluye ejemplos de animaciones con Framer Motion:
 
-## 🛠️ Mejores Prácticas
+```tsx
+import { motion } from 'framer-motion';
 
-### Seguridad
+const fadeInUp = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6 },
+};
 
-1. **Nunca expongas credenciales** en el código fuente
-2. **Usa variables de entorno** para configuración sensible
-3. **Implementa validación** tanto en frontend como backend
-4. **Sanitiza inputs** de usuario
-5. **Usa HTTPS** en producción
-
-### Manejo de errores
-
-```typescript
-try {
-  const response = await api.get('/users')
-  // Manejar respuesta exitosa
-} catch (error) {
-  // El interceptor ya maneja errores comunes
-  // Aquí puedes agregar lógica adicional
-  toast({
-    title: 'Error',
-    description: 'No se pudieron cargar los usuarios',
-    variant: 'destructive',
-  })
+function Componente() {
+  return (
+    <motion.div variants={fadeInUp}>
+      Contenido animado
+    </motion.div>
+  );
 }
 ```
 
-### Tipado TypeScript
+## 📝 Convenciones de Código
 
-Siempre define tipos para tus datos:
+### Nomenclatura
+
+- **Componentes**: PascalCase (`UserProfile.tsx`)
+- **Funciones/Variables**: camelCase (`getUserData`)
+- **Constantes**: UPPER_SNAKE_CASE (`API_BASE_URL`)
+- **Archivos**: camelCase para archivos, PascalCase para componentes
+
+### TypeScript
+
+- Siempre usa interfaces para props y tipos
+- Evita `any`, usa tipos específicos
+- Aprovecha el autocompletado con tipos
+
+### Estilos y Componentes
+
+- Usa componentes de **shadcn/ui** para UI consistente
+- Usa clases de Tailwind CSS para estilos personalizados
+- Usa la función `cn()` para clases condicionales
+
+```tsx
+import { cn } from '@/shared/utils/cn';
+import { Button } from '@/components/ui/button';
+
+<Button className={cn(
+  'w-full',
+  isLoading && 'opacity-50'
+)}>
+  Guardar
+</Button>
+```
+
+## 🔧 Configuración
+
+### Aliases de Importación
+
+Los siguientes aliases están configurados:
 
 ```typescript
-interface User {
-  id: string
-  name: string
-  email: string
-  role: 'admin' | 'user'
-}
+@/           → src/
+@components  → src/components
+@modules     → src/modules
+@core        → src/core
+@shared      → src/shared
 ```
 
-## 📱 Páginas Incluidas
+### Tailwind
 
-### Públicas
+Personaliza el tema en `tailwind.config.js`. La plantilla incluye:
+- Colores primarios configurados
+- Animaciones personalizadas
+- Utilidades extendidas
 
-- **Landing Page** (`/`) - Página de inicio atractiva
-- **Login** (`/login`) - Inicio de sesión
-- **Registro** (`/register`) - Crear cuenta
-- **Recuperar contraseña** (`/forgot-password`) - Recuperación
+## 📚 Recursos
 
-### Protegidas (requieren autenticación)
-
-- **Dashboard** (`/dashboard`) - Panel principal
-- **Usuarios** (`/dashboard/users`) - Gestión de usuarios
-
-## 🚢 Despliegue
-
-### Build de producción
-
-```bash
-npm run build
-```
-
-Los archivos optimizados se generarán en la carpeta `dist/`.
-
-### Opciones de despliegue
-
-- **Vercel** - Recomendado para Vite
-- **Netlify** - Fácil configuración
-- **GitHub Pages** - Gratis para proyectos open source
-- **AWS S3 + CloudFront** - Para aplicaciones enterprise
-
-### Vercel (Recomendado)
-
-1. Instala Vercel CLI: `npm i -g vercel`
-2. Ejecuta: `vercel`
-3. Sigue las instrucciones
-
-### Netlify
-
-1. Instala Netlify CLI: `npm i -g netlify-cli`
-2. Ejecuta: `netlify deploy --prod`
+- [Documentación de React](https://react.dev/)
+- [Documentación de Vite](https://vitejs.dev/)
+- [Documentación de TypeScript](https://www.typescriptlang.org/)
+- [Documentación de Tailwind CSS](https://tailwindcss.com/)
+- [Documentación de shadcn/ui](https://ui.shadcn.com/)
+- [Documentación de Framer Motion](https://www.framer.com/motion/)
+- [Documentación de React Query](https://tanstack.com/query/latest)
+- [Documentación de Zustand](https://zustand-demo.pmnd.rs/)
 
 ## 🤝 Contribución
-
-Las contribuciones son bienvenidas. Por favor:
 
 1. Fork el proyecto
 2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
@@ -331,54 +329,15 @@ Las contribuciones son bienvenidas. Por favor:
 4. Push a la rama (`git push origin feature/AmazingFeature`)
 5. Abre un Pull Request
 
-## 📝 Notas Adicionales
-
-### Modo Demo
-
-La aplicación está configurada en modo demo y usa datos mock. Para producción:
-
-1. Configura tu backend/API
-2. Actualiza `VITE_API_URL` en `.env`
-3. Descomenta las llamadas reales en los servicios
-4. Implementa autenticación real con JWT
-
-### Extensiones VSCode Recomendadas
-
-- ESLint
-- Prettier
-- Tailwind CSS IntelliSense
-- TypeScript Vue Plugin (Volar)
-
-### Solución de Problemas
-
-#### Error: "Cannot find module '@/...'"
-
-Asegúrate de que tu IDE reconoce los path aliases. En VSCode, el archivo `tsconfig.json` debería ser suficiente.
-
-#### Error de módulos faltantes
-
-```bash
-rm -rf node_modules package-lock.json
-npm install
-```
-
 ## 📄 Licencia
 
-Este proyecto está bajo la Licencia MIT - ver el archivo LICENSE para más detalles.
+Este proyecto está bajo la Licencia MIT.
 
-## 🙏 Agradecimientos
+## 👨‍💻 Autor
 
-- [Vite](https://vitejs.dev/)
-- [React](https://react.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [shadcn/ui](https://ui.shadcn.com/)
-- [Zustand](https://zustand-demo.pmnd.rs/)
-- [React Router](https://reactrouter.com/)
-- [Axios](https://axios-http.com/)
+Plant Template - Una plantilla moderna para React
 
 ---
 
-**¡Feliz codificación! 🎉**
-
-Si tienes preguntas o sugerencias, no dudes en abrir un issue.
+¡Feliz codificación! 🚀
 

@@ -1,338 +1,288 @@
-# 🤝 Guía de Contribución
+# 🤝 Guía de Contribución - Plant Template
 
-¡Gracias por tu interés en contribuir a este proyecto! Esta guía te ayudará a comenzar.
+## 🎯 Crear un Nuevo Módulo en el Dashboard
 
-## 📋 Código de Conducta
+Esta guía te mostrará cómo crear un nuevo módulo siguiendo la arquitectura de la plantilla.
 
-Este proyecto y todos sus participantes están regidos por un código de conducta. Al participar, se espera que mantengas este código.
-
-- Sé respetuoso y considerado
-- Acepta las críticas constructivas
-- Enfócate en lo que es mejor para la comunidad
-- Muestra empatía hacia otros miembros
-
-## 🚀 Cómo Contribuir
-
-### Reportar Bugs
-
-Si encuentras un bug:
-
-1. **Verifica** que no haya sido reportado antes en [Issues](https://github.com/tu-usuario/tu-repo/issues)
-2. **Abre un nuevo issue** con:
-   - Título descriptivo
-   - Descripción clara del problema
-   - Pasos para reproducir
-   - Comportamiento esperado vs actual
-   - Screenshots si aplica
-   - Versión del navegador y sistema operativo
-
-**Template de Bug:**
-
-```markdown
-### Descripción
-Una descripción clara del bug.
-
-### Pasos para reproducir
-1. Ir a '...'
-2. Hacer click en '...'
-3. Ver el error
-
-### Comportamiento esperado
-Lo que debería suceder.
-
-### Comportamiento actual
-Lo que realmente sucede.
-
-### Screenshots
-Si aplica.
-
-### Entorno
-- OS: [ej. Windows 10]
-- Browser: [ej. Chrome 120]
-- Versión: [ej. 1.0.0]
-```
-
-### Sugerir Mejoras
-
-Para sugerir nuevas funcionalidades:
-
-1. **Abre un issue** con etiqueta `enhancement`
-2. Describe detalladamente tu idea
-3. Explica por qué sería útil
-4. Proporciona ejemplos si es posible
-
-### Pull Requests
-
-#### Proceso
-
-1. **Fork** el repositorio
-2. **Crea una rama** desde `main`:
-   ```bash
-   git checkout -b feature/nombre-de-tu-feature
-   ```
-3. **Haz tus cambios** siguiendo las guías de estilo
-4. **Agrega tests** si aplica
-5. **Actualiza la documentación** si es necesario
-6. **Commit** tus cambios con mensajes descriptivos
-7. **Push** a tu fork
-8. **Abre un Pull Request** hacia `main`
-
-#### Buenas Prácticas
-
-**Commits:**
-- Usa mensajes descriptivos en español
-- Formato: `tipo: descripción breve`
-- Tipos: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
+### Paso 1: Crear la Estructura de Carpetas
 
 ```bash
-feat: agregar autenticación con Google
-fix: corregir error en validación de email
-docs: actualizar README con nuevas instrucciones
-style: formatear código según prettier
-refactor: simplificar lógica del authStore
-test: agregar tests para LoginPage
-chore: actualizar dependencias
+src/modules/dashboard/[nombre-modulo]/
+├── components/       # Componentes específicos del módulo
+├── hooks/           # Hooks con lógica del módulo
+├── pages/           # Vistas del módulo
+├── services/        # Servicios de API
+└── types/           # Tipos TypeScript
 ```
 
-**Ramas:**
-- `feature/nombre` - Nuevas funcionalidades
-- `fix/nombre` - Corrección de bugs
-- `docs/nombre` - Cambios en documentación
-- `refactor/nombre` - Refactorización de código
+### Paso 2: Definir Tipos
 
-**Código:**
-- Sigue las guías de estilo del proyecto
-- Escribe código limpio y legible
-- Comenta código complejo cuando sea necesario
-- Mantén funciones pequeñas y enfocadas
-
-## 📝 Guías de Estilo
-
-### TypeScript
+Crea `types/[modulo].types.ts`:
 
 ```typescript
-// ✅ BIEN - Tipado explícito
-interface User {
-  id: string
-  name: string
-  email: string
+export interface MiItem {
+  id: string;
+  nombre: string;
+  descripcion: string;
+  estado: 'activo' | 'inactivo';
+  creadoEn: string;
 }
 
-const getUser = (id: string): Promise<User> => {
-  return api.get(`/users/${id}`)
-}
-
-// ❌ MAL - Sin tipos
-const getUser = (id) => {
-  return api.get(`/users/${id}`)
+export interface MiItemPayload {
+  nombre: string;
+  descripcion: string;
+  estado: 'activo' | 'inactivo';
 }
 ```
 
-### React
+### Paso 3: Crear Servicios
+
+Crea `services/[modulo].service.ts`:
 
 ```typescript
-// ✅ BIEN - Componente funcional con tipos
-interface ButtonProps {
-  children: React.ReactNode
-  onClick: () => void
-  variant?: 'primary' | 'secondary'
-}
+import { api } from '@/core/api/useConfigApi';
+import { MiItem, MiItemPayload } from '../types/[modulo].types';
 
-export function Button({ children, onClick, variant = 'primary' }: ButtonProps) {
+export const miModuloService = {
+  obtenerItems: async (): Promise<MiItem[]> => {
+    try {
+      const response = await api.get<MiItem[]>('/mi-ruta');
+      return response.data;
+    } catch (error: any) {
+      throw new Error(error.response?.data?.message || 'Error al obtener items');
+    }
+  },
+
+  crearItem: async (payload: MiItemPayload): Promise<MiItem> => {
+    try {
+      const response = await api.post<MiItem>('/mi-ruta', payload);
+      return response.data;
+    } catch (error: any) {
+      throw new Error(error.response?.data?.message || 'Error al crear item');
+    }
+  },
+
+  actualizarItem: async (id: string, payload: MiItemPayload): Promise<MiItem> => {
+    try {
+      const response = await api.patch<MiItem>(`/mi-ruta/${id}`, payload);
+      return response.data;
+    } catch (error: any) {
+      throw new Error(error.response?.data?.message || 'Error al actualizar item');
+    }
+  },
+
+  eliminarItem: async (id: string): Promise<void> => {
+    try {
+      await api.delete(`/mi-ruta/${id}`);
+    } catch (error: any) {
+      throw new Error(error.response?.data?.message || 'Error al eliminar item');
+    }
+  },
+};
+```
+
+### Paso 4: Crear Hooks con React Query
+
+Crea `hooks/use[Modulo].ts`:
+
+```typescript
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { miModuloService } from '../services/[modulo].service';
+import { MiItemPayload } from '../types/[modulo].types';
+
+export const useObtenerItems = () => {
+  return useQuery({
+    queryKey: ['mi-modulo'],
+    queryFn: () => miModuloService.obtenerItems(),
+  });
+};
+
+export const useCrearItem = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: (payload: MiItemPayload) => miModuloService.crearItem(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['mi-modulo'] });
+      toast.success('Item creado exitosamente');
+    },
+    onError: (error: Error) => {
+      toast.error(error.message);
+    },
+  });
+};
+
+export const useActualizarItem = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: ({ id, payload }: { id: string; payload: MiItemPayload }) => 
+      miModuloService.actualizarItem(id, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['mi-modulo'] });
+      toast.success('Item actualizado exitosamente');
+    },
+    onError: (error: Error) => {
+      toast.error(error.message);
+    },
+  });
+};
+
+export const useEliminarItem = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: (id: string) => miModuloService.eliminarItem(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['mi-modulo'] });
+      toast.success('Item eliminado exitosamente');
+    },
+    onError: (error: Error) => {
+      toast.error(error.message);
+    },
+  });
+};
+```
+
+### Paso 5: Crear Vista Principal
+
+Crea `pages/[Modulo].tsx`:
+
+```typescript
+import { motion } from 'framer-motion';
+import { Plus } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import Button from '@/components/ui/Button';
+import { Card, CardContent } from '@/components/ui/Card';
+import Spinner from '@/components/ui/Spinner';
+import { useObtenerItems } from '../hooks/use[Modulo]';
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.5 },
+};
+
+export default function MiModulo() {
+  const navigate = useNavigate();
+  const { data: items, isLoading } = useObtenerItems();
+
+  if (isLoading) {
+    return <Spinner size="lg" className="h-64" />;
+  }
+
   return (
-    <button onClick={onClick} className={cn('base-class', variant)}>
-      {children}
-    </button>
-  )
-}
+    <motion.div
+      initial="initial"
+      animate="animate"
+      variants={fadeInUp}
+      className="space-y-6"
+    >
+      <div className="flex justify-between items-center">
+        <h1 className="text-3xl font-bold text-gray-900">Mi Módulo</h1>
+        <Button onClick={() => navigate('/dashboard/mi-modulo/crear')}>
+          <Plus className="w-5 h-5 mr-2" />
+          Crear Nuevo
+        </Button>
+      </div>
 
-// ❌ MAL - Sin tipos, sin export
-function Button(props) {
-  return <button>{props.children}</button>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {items?.map((item) => (
+          <Card key={item.id} hover>
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold">{item.nombre}</h3>
+              <p className="text-gray-600 mt-2">{item.descripcion}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </motion.div>
+  );
 }
 ```
 
-### Nombres
+### Paso 6: Agregar Rutas
+
+Actualiza `src/core/routes/AppRoutes.tsx`:
 
 ```typescript
-// ✅ BIEN
-const getUserById = (id: string) => { }
-const MAX_RETRIES = 3
-interface UserProfile { }
-function LoginPage() { }
+import MiModulo from '@/modules/dashboard/mi-modulo/pages/MiModulo';
 
+// Dentro de las rutas del Dashboard
+<Route path="mi-modulo" element={<MiModulo />} />
+```
+
+## 📝 Estándares de Código
+
+### ✅ Convenciones Obligatorias
+
+1. **Punto y coma**: SIEMPRE usar al final de cada declaración
+2. **camelCase**: Para variables y funciones
+3. **PascalCase**: Para componentes y tipos
+4. **Nombres descriptivos**: Evitar abreviaturas y nombres genéricos
+
+### ❌ Qué Evitar
+
+```typescript
 // ❌ MAL
-const getuser = (id) => { }
-const maxretries = 3
-interface userprofile { }
-function loginpage() { }
+const x = getData();
+let temp = [];
+const n = 0;
+
+// ✅ BIEN
+const usuarioAutenticado = obtenerUsuarioActual();
+const listaProductos = [];
+const contadorIntentos = 0;
 ```
 
-### Importaciones
+### 🎨 Estilos con Tailwind
 
 ```typescript
-// ✅ BIEN - Organizadas y con alias
-import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+// ✅ BIEN - Usar clases de Tailwind
+<div className="flex items-center gap-4 p-6 bg-white rounded-lg" />
 
-import { Button } from '@/components/ui/button'
-import { useAuthStore } from '@/stores/authStore'
-import { User } from '@/types'
-
-// ❌ MAL - Desordenadas
-import { User } from '@/types'
-import { useState, useEffect } from 'react'
-import { Button } from '@/components/ui/button'
+// ❌ MAL - CSS personalizado innecesario
+<div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }} />
 ```
 
-### Estilos (Tailwind)
+### 🔄 React Query vs useState
 
 ```typescript
-// ✅ BIEN - Clases organizadas
-<div className="
-  flex items-center justify-between
-  px-4 py-2
-  bg-white rounded-lg shadow-md
-  hover:shadow-lg transition-shadow
-">
-  Content
-</div>
+// ❌ MAL - useState para datos del servidor
+const [usuarios, setUsuarios] = useState([]);
+useEffect(() => {
+  fetch('/api/usuarios').then(res => setUsuarios(res));
+}, []);
 
-// ✅ También bien - Con cn()
-<div className={cn(
-  'flex items-center justify-between',
-  'px-4 py-2',
-  'bg-white rounded-lg shadow-md',
-  isActive && 'border-2 border-blue-500'
-)}>
-  Content
-</div>
-
-// ❌ MAL - Desorganizado
-<div className="bg-white flex px-4 hover:shadow-lg rounded-lg py-2 items-center shadow-md justify-between">
-  Content
-</div>
+// ✅ BIEN - React Query
+const { data: usuarios } = useQuery({
+  queryKey: ['usuarios'],
+  queryFn: () => usuarioService.obtenerUsuarios(),
+});
 ```
 
-## 🧪 Tests
+## 🧪 Testing (Opcional)
 
-Aunque actualmente no hay tests implementados, al agregarlos:
+Si decides agregar tests, usa:
+- **Vitest** - Framework de testing
+- **Testing Library** - Para componentes React
 
-```typescript
-// Ejemplo de test esperado
-import { render, screen } from '@testing-library/react'
-import { Button } from './Button'
+## 📚 Recursos Adicionales
 
-describe('Button', () => {
-  it('should render with text', () => {
-    render(<Button>Click me</Button>)
-    expect(screen.getByText('Click me')).toBeInTheDocument()
-  })
+- Revisa `CLAUDE.md` para todas las reglas del proyecto
+- Consulta el módulo `example` como referencia
+- Mantén la consistencia con el código existente
 
-  it('should call onClick when clicked', () => {
-    const onClick = jest.fn()
-    render(<Button onClick={onClick}>Click me</Button>)
-    screen.getByText('Click me').click()
-    expect(onClick).toHaveBeenCalled()
-  })
-})
-```
+## 🤝 Pull Requests
 
-## 📚 Documentación
-
-Si agregas una nueva funcionalidad:
-
-1. **Actualiza el README** si es necesario
-2. **Agrega comentarios** en el código para lógica compleja
-3. **Actualiza CHANGELOG.md** con tus cambios
-4. **Agrega ejemplos** de uso si aplica
-
-Ejemplo de documentación de función:
-
-```typescript
-/**
- * Obtiene un usuario por su ID
- * @param id - El ID único del usuario
- * @returns Una promesa que resuelve con los datos del usuario
- * @throws Error si el usuario no existe
- * @example
- * const user = await getUserById('123')
- * console.log(user.name)
- */
-async function getUserById(id: string): Promise<User> {
-  const response = await api.get(`/users/${id}`)
-  return response.data
-}
-```
-
-## 🔍 Review Process
-
-Cuando abras un PR:
-
-1. **Auto-review**: Revisa tu propio código antes de enviar
-2. **CI/CD**: Espera que pasen todos los checks automáticos
-3. **Code Review**: Un maintainer revisará tu código
-4. **Cambios**: Implementa los cambios solicitados si hay
-5. **Merge**: Una vez aprobado, se hará merge
-
-### Checklist para PRs
-
-- [ ] El código compila sin errores
-- [ ] No hay warnings de linting
-- [ ] Los tests pasan (cuando los haya)
-- [ ] La documentación está actualizada
-- [ ] CHANGELOG.md está actualizado
-- [ ] El código sigue las guías de estilo
-- [ ] Los commits tienen mensajes descriptivos
-- [ ] No hay console.logs innecesarios
-- [ ] No hay código comentado sin usar
-
-## 🎯 Áreas para Contribuir
-
-### Funcionalidades Prioritarias
-
-- [ ] Implementar tests unitarios y de integración
-- [ ] Agregar modo oscuro completo
-- [ ] Implementar i18n (internacionalización)
-- [ ] Mejorar accesibilidad (a11y)
-- [ ] Agregar más ejemplos en documentación
-- [ ] Optimizar rendimiento
-- [ ] Agregar más componentes UI
-
-### Documentación
-
-- [ ] Tutoriales paso a paso
-- [ ] Videos explicativos
-- [ ] Ejemplos de casos de uso
-- [ ] Traducciones a otros idiomas
-- [ ] Diagramas de arquitectura
-
-### Bugs Conocidos
-
-Revisa los [Issues](https://github.com/tu-usuario/tu-repo/issues) con etiqueta `bug`.
-
-## 🏆 Reconocimiento
-
-Los contribuidores serán reconocidos en:
-- La sección de Contributors de GitHub
-- El archivo README.md (para contribuciones significativas)
-- Las notas de la release correspondiente
-
-## 💬 ¿Preguntas?
-
-Si tienes preguntas:
-- Abre un issue con etiqueta `question`
-- Revisa la documentación existente
-- Contacta a los maintainers
-
-## 📄 Licencia
-
-Al contribuir, aceptas que tus contribuciones serán licenciadas bajo la misma licencia del proyecto (MIT License).
+1. Crea una rama descriptiva: `feature/nuevo-modulo-usuarios`
+2. Sigue las convenciones de commits: `feat: agregar módulo de usuarios`
+3. Actualiza la documentación si es necesario
+4. Asegúrate de que no hay errores de linter
 
 ---
 
-**¡Gracias por contribuir! 🎉**
-
-Tu ayuda hace que este proyecto sea mejor para todos.
+¡Gracias por contribuir a Plant Template! 🚀
 
 
